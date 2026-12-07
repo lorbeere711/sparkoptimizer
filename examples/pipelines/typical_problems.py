@@ -1,7 +1,6 @@
-from pathlib import Path
 
 from pyspark.sql import SparkSession
-
+from pyspark.sql import functions as F
 
 spark = (SparkSession.builder.master("local[2]").appName("sparkoptimizer-example").getOrCreate())
 
