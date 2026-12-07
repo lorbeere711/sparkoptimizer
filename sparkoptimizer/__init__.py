@@ -1,17 +1,17 @@
 from pathlib import Path
 
 from sparkoptimizer.analyzers.python_ast import PythonASTAnalyzer
-from sparkoptimizer.rules.performance.collect import CollectRule
-from sparkoptimizer.rules.performance.python_udf import PythonUDFRule
+from sparkoptimizer.core.models import Finding
 from sparkoptimizer.rules.cost.full_scan import CountBeforeFilterRule
-from sparkoptimizer.rules.performance.repartition import RepartitionRule
-from sparkoptimizer.rules.performance.cache import CacheBeforeActionRule
-from sparkoptimizer.rules.performance.global_sort import GlobalOrderRule
-from sparkoptimizer.rules.performance.broadcast_join import BroadcastHintRule
-from sparkoptimizer.rules.performance.coalesce import CoalesceRule
 from sparkoptimizer.rules.delta.maintenance import DeltaOptimizeRule
+from sparkoptimizer.rules.performance.broadcast_join import BroadcastHintRule
+from sparkoptimizer.rules.performance.cache import CacheBeforeActionRule
+from sparkoptimizer.rules.performance.coalesce import CoalesceRule
+from sparkoptimizer.rules.performance.collect import CollectRule
 from sparkoptimizer.rules.performance.distinct import DistinctRule
-
+from sparkoptimizer.rules.performance.global_sort import GlobalOrderRule
+from sparkoptimizer.rules.performance.python_udf import PythonUDFRule
+from sparkoptimizer.rules.performance.repartition import RepartitionRule
 
 DEFAULT_RULES = (
     CollectRule(),
@@ -33,7 +33,7 @@ def analyze(path: str | Path) -> "Report":
 
 
 class Report:
-    def __init__(self, findings: list[object]) -> None:
+    def __init__(self, findings: list[Finding]) -> None:
         self.findings = findings
 
     def show(self) -> None:
@@ -46,4 +46,7 @@ class Report:
             print(f"  Recommendation: {finding.recommendation}")
 
     def to_dict(self) -> dict[str, object]:
-        return {"findings": [finding.to_dict() for finding in self.findings], "count": len(self.findings)}
+        return {
+            "findings": [finding.to_dict() for finding in self.findings],
+            "count": len(self.findings),
+        }
