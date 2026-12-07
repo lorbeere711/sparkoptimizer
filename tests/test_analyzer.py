@@ -1,8 +1,8 @@
 import ast
 from textwrap import dedent
 
-from sparkoptimizer.analyzers.python_ast import PythonASTAnalyzer
 from sparkoptimizer import DEFAULT_RULES
+from sparkoptimizer.analyzers.python_ast import PythonASTAnalyzer
 
 
 def test_collect_is_detected():
@@ -23,9 +23,10 @@ def test_analyze_directory(tmp_path):
 
 
 def test_collect_report_is_json_serializable():
-    from sparkoptimizer import analyze
     import tempfile
     from pathlib import Path
+
+    from sparkoptimizer import analyze
     with tempfile.TemporaryDirectory() as directory:
         path = Path(directory) / "pipeline.py"
         path.write_text("rows = df.collect()\n", encoding="utf-8")
