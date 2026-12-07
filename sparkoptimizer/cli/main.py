@@ -36,7 +36,9 @@ def main() -> int:
         print(text[:4000])
         return 0
 
-    print("Benchmark MVP: use pytest benchmarks or Spark infrastructure for executable measurements.")
+    print(
+        "Benchmark MVP: use pytest benchmarks or Spark infrastructure for executable measurements."
+    )
     print("No savings are claimed without measured execution metrics.")
     return 0
 
