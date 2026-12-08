@@ -28,6 +28,25 @@ sparkoptimizer explain ./execution-plan.txt
 sparkoptimizer benchmark ./pipeline.py
 ```
 
+## Reproduce the local Spark benchmark
+
+From the repository root, with Java 21 and Python 3.11 or 3.12:
+
+```bash
+python -m pip install pyspark==4.0.1
+python benchmarks/redundant_repartition.py --rows 1000000 --seed 42 --repeats 5
+```
+
+This example compares the same keyed aggregation with and without a redundant
+`repartition(8)` on synthetic data. It requires the physical plan to show the
+extra exchange and checks that every pair returns the exact same schema and
+row multiset (including duplicates). Two warm-up pairs are excluded by default.
+Run order alternates; the JSON report includes each measured time and the
+median for each variant. Both use `local[2]` with adaptive execution disabled.
+
+These are local wall-clock measurements, not cluster or cost estimates. The
+`sparkoptimizer benchmark <pipeline>` CLI still does not run arbitrary code.
+
 ## Confidence and impact
 
 The scores are heuristic values defined by each rule, not measured savings:
